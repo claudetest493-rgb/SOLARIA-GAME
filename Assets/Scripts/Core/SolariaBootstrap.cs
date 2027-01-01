@@ -118,6 +118,7 @@ namespace Solaria.Core
             keeper.transform.position = new Vector3(0f, 1.1f, 12f);
             keeper.transform.localScale = new Vector3(.9f, 1.4f, .9f);
             keeper.GetComponent<Renderer>().material = Material(new Color(.28f, .72f, .82f));
+            Object.Destroy(keeper.GetComponent<CapsuleCollider>());
             var trigger = keeper.AddComponent<SphereCollider>();
             trigger.isTrigger = true;
             trigger.radius = 3.5f;
