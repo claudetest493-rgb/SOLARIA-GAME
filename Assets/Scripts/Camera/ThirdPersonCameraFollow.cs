@@ -12,6 +12,8 @@ namespace Solaria.CameraSystem
         [SerializeField] private float lookSensitivity = 0.12f;
         [SerializeField] private float minPitch = -12f;
         [SerializeField] private float maxPitch = 55f;
+        [SerializeField] private float collisionRadius = .22f;
+        [SerializeField] private float collisionPadding = .12f;
         private Transform target;
         private float yaw;
         private float pitch = 18f;
@@ -51,7 +53,12 @@ namespace Solaria.CameraSystem
 #endif
 
             Quaternion rotation = Quaternion.Euler(pitch, yaw, 0f);
-            Vector3 desired = target.position + rotation * offset;
+            Vector3 focus = target.position + Vector3.up * 1.35f;
+            Vector3 desired = focus + rotation * offset;
+            Vector3 ray = desired - focus;
+            float distance = ray.magnitude;
+            if (distance > .01f && Physics.SphereCast(focus, collisionRadius, ray.normalized, out RaycastHit hit, distance, ~0, QueryTriggerInteraction.Ignore))
+                desired = focus + ray.normalized * Mathf.Max(.35f, hit.distance - collisionPadding);
             transform.position = Vector3.Lerp(transform.position, desired, followSharpness * Time.deltaTime);
             transform.rotation = Quaternion.LookRotation(target.position + Vector3.up * 1.35f - transform.position, Vector3.up);
         }
