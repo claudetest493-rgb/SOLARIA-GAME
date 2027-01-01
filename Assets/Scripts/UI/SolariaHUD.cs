@@ -22,7 +22,13 @@ namespace Solaria.UI
 
         private void OnEnable() { SolariaProgress.OnCrystalsChanged += OnProgressChanged; }
         private void OnDisable() { SolariaProgress.OnCrystalsChanged -= OnProgressChanged; }
-        private void OnProgressChanged(int count) { }
+        private void OnProgressChanged(int count)
+        {
+            if (SolariaProgress.StoryComplete) return;
+            storyMessage = count >= SolariaProgress.CrystalsRequired
+                ? "All five Sun Crystals are gathered. Follow the glowing beacon to the Sun Shrine!"
+                : $"Sun Crystal found! {count} of {SolariaProgress.CrystalsRequired} collected. Keep exploring the valley.";
+        }
 
         private void OnGUI()
         {
@@ -55,6 +61,12 @@ namespace Solaria.UI
                 GUI.Box(new Rect(18, 238, 480, 62), GUIContent.none, panelStyle);
                 GUI.Label(new Rect(34, 248, 448, 42), "STORY COMPLETE — SOLARIA RESTORED!", titleStyle);
             }
+
+            string controls = Application.isMobilePlatform
+                ? "LEFT JOYSTICK: MOVE     RIGHT SIDE: LOOK     JUMP / RUN     PAUSE"
+                : "WASD: MOVE     SPACE: JUMP     SHIFT: RUN     RIGHT MOUSE: LOOK     ESC: PAUSE";
+            float logicalHeight = Screen.height / scale;
+            GUI.Label(new Rect(20, logicalHeight - 38, 1000, 28), controls, smallStyle);
             GUI.matrix = Matrix4x4.identity;
         }
 
