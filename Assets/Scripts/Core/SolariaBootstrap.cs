@@ -57,7 +57,7 @@ namespace Solaria.Core
             var player = GameObject.CreatePrimitive(PrimitiveType.Capsule);
             player.name = "Player - Sol";
             player.tag = "Player";
-            player.transform.position = new Vector3(0f, 1.2f, -7f);
+            player.transform.position = new Vector3(0f, .05f, -7f);
             player.transform.localScale = new Vector3(.8f, 1.15f, .8f);
             player.GetComponent<Renderer>().material = Material(new Color(1f, .58f, .19f));
             Object.Destroy(player.GetComponent<CapsuleCollider>());
