@@ -5,6 +5,8 @@ namespace Solaria.UI
 {
     public sealed class SolariaHUD : MonoBehaviour
     {
+        private static string storyMessage = "Welcome to Solaria! Find the five Sun Crystals.";
+        public static void SetStoryMessage(string message) { storyMessage = message; }
         private GUIStyle titleStyle;
         private GUIStyle bodyStyle;
         private GUIStyle panelStyle;
@@ -30,11 +32,13 @@ namespace Solaria.UI
             GUI.Label(new Rect(34, 27, 300, 38), "SOLARIA  •  THE LOST COLORS", titleStyle);
             GUI.Label(new Rect(34, 66, 300, 30), "Quest: Find the five Sun Crystals", bodyStyle);
             GUI.Label(new Rect(34, 92, 300, 28), $"Crystals: {SolariaProgress.Crystals}/{SolariaProgress.CrystalsRequired}", bodyStyle);
+            GUI.Box(new Rect(18, 140, 510, 72), GUIContent.none, panelStyle);
+            GUI.Label(new Rect(34, 149, 480, 54), storyMessage, bodyStyle);
 
             if (SolariaProgress.Crystals >= SolariaProgress.CrystalsRequired)
             {
-                GUI.Box(new Rect(18, 142, 420, 56), GUIContent.none, panelStyle);
-                GUI.Label(new Rect(34, 151, 390, 38), "Quest complete! The valley is glowing again!", titleStyle);
+                GUI.Box(new Rect(18, 220, 460, 56), GUIContent.none, panelStyle);
+                GUI.Label(new Rect(34, 229, 430, 38), "Quest complete! The valley is glowing again!", titleStyle);
             }
 
             GUI.matrix = Matrix4x4.identity;
