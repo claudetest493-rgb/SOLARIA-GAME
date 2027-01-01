@@ -15,6 +15,11 @@ namespace Solaria.EditorTools
         [InitializeOnLoadMethod]
         private static void PrepareProject()
         {
+            EditorApplication.delayCall += EnsureScene;
+        }
+
+        private static void EnsureScene()
+        {
             if (!File.Exists(ScenePath))
             {
                 Directory.CreateDirectory("Assets/Scenes");
@@ -58,6 +63,7 @@ namespace Solaria.EditorTools
             EditorUserBuildSettings.SwitchActiveBuildTarget(BuildTargetGroup.Android, BuildTarget.Android);
             PlayerSettings.SetApplicationIdentifier(BuildTargetGroup.Android, "com.solaria.cartoonadventure");
             PlayerSettings.productName = "SOLARIA";
+            PlayerSettings.defaultInterfaceOrientation = UIOrientation.LandscapeLeft;
             PlayerSettings.companyName = "SOLARIA Studio";
             PlayerSettings.bundleVersion = "0.1.0";
             PlayerSettings.Android.minSdkVersion = AndroidSdkVersions.AndroidApiLevel26;
