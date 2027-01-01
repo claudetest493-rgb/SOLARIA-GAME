@@ -12,6 +12,19 @@ namespace Solaria.EditorTools
     {
         private const string ScenePath = "Assets/Scenes/SolariaOpening.unity";
 
+        [InitializeOnLoadMethod]
+        private static void PrepareProject()
+        {
+            if (!File.Exists(ScenePath))
+            {
+                Directory.CreateDirectory("Assets/Scenes");
+                var scene = EditorSceneManager.NewScene(NewSceneSetup.DefaultGameObjects, NewSceneMode.Single);
+                scene.name = "SolariaOpening";
+                EditorSceneManager.SaveScene(scene, ScenePath);
+            }
+            EditorBuildSettings.scenes = new[] { new EditorBuildSettingsScene(ScenePath, true) };
+        }
+
         [MenuItem("SOLARIA/1 - Create or Refresh Opening Scene")]
         public static void CreateOpeningScene()
         {
