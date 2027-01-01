@@ -6,19 +6,20 @@ namespace Solaria.Core
     {
         private static SolariaAudio instance;
         private AudioSource source;
+        private AudioClip crystalClip;
+        private AudioClip victoryLow;
+        private AudioClip victoryHigh;
 
         public static void PlayCrystal()
         {
-            if (instance != null) instance.PlayTone(880f, 0.16f, 0.22f);
+            if (instance != null) instance.source.PlayOneShot(instance.crystalClip, .24f);
         }
 
         public static void PlayVictory()
         {
-            if (instance != null)
-            {
-                instance.PlayTone(660f, .22f, .2f);
-                instance.PlayTone(990f, .42f, .18f, .12f);
-            }
+            if (instance == null) return;
+            instance.source.PlayOneShot(instance.victoryLow, .2f);
+            instance.source.PlayOneShot(instance.victoryHigh, .16f);
         }
 
         private void Awake()
@@ -32,13 +33,18 @@ namespace Solaria.Core
             source = gameObject.AddComponent<AudioSource>();
             source.playOnAwake = false;
             source.spatialBlend = 0f;
+            crystalClip = CreateTone(880f, .16f);
+            victoryLow = CreateTone(660f, .34f);
+            victoryHigh = CreateTone(990f, .42f);
         }
 
-        private void PlayTone(float frequency, float duration, float volume, float delay = 0f)
+        private void OnDestroy()
         {
-            AudioClip clip = CreateTone(frequency, duration);
-            source.PlayOneShot(clip, volume);
-            Destroy(clip, duration + delay + .1f);
+            if (instance != this) return;
+            instance = null;
+            if (crystalClip != null) Destroy(crystalClip);
+            if (victoryLow != null) Destroy(victoryLow);
+            if (victoryHigh != null) Destroy(victoryHigh);
         }
 
         private static AudioClip CreateTone(float frequency, float duration)
