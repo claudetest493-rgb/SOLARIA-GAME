@@ -27,11 +27,34 @@ namespace Solaria.World
             transform.position = p;
         }
 
+        private void CreatePickupBurst()
+        {
+            var burst = new GameObject("Crystal Collection Sparkles");
+            burst.transform.position = transform.position;
+            var particles = burst.AddComponent<ParticleSystem>();
+            var main = particles.main;
+            main.duration = .65f;
+            main.loop = false;
+            main.startLifetime = .55f;
+            main.startSpeed = 3.2f;
+            main.startSize = .16f;
+            main.startColor = new Color(1f, .82f, .28f);
+            main.maxParticles = 28;
+            var emission = particles.emission;
+            emission.rateOverTime = 0f;
+            emission.SetBursts(new[] { new ParticleSystem.Burst(0f, 22) });
+            var shape = particles.shape;
+            shape.shapeType = ParticleSystemShapeType.Sphere;
+            shape.radius = .35f;
+            Destroy(burst, 1.5f);
+        }
+
         private void OnTriggerEnter(Collider other)
         {
             if (collected || !other.CompareTag("Player")) return;
             collected = true;
             SolariaProgress.AddCrystal();
+            CreatePickupBurst();
             Destroy(gameObject);
         }
     }
