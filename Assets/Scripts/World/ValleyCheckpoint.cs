@@ -16,7 +16,10 @@ namespace Solaria.World
             if (!other.CompareTag("Player")) return;
             var respawn = other.GetComponent<PlayerRespawn>();
             if (respawn != null)
-                respawn.SetCheckpoint(transform.position + Vector3.back * 2f + Vector3.up * .2f);
+            {
+                Vector3 safePosition = new Vector3(transform.position.x, .05f, transform.position.z - 2f);
+                respawn.SetCheckpoint(safePosition);
+            }
         }
     }
 }
