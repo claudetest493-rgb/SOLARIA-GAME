@@ -12,7 +12,7 @@ A stylized 3D, story-driven offline adventure for Android and Windows, built wit
 - Sun Shrine finale with an animated beacon, warm lighting, and a story-complete state.
 - Progress migration for older saves and protection against collecting the same crystal twice.
 - Pause/resume menu, mobile pause button, and recovery if the player falls below the level.
-- Android landscape controls and a 60 FPS target (actual performance depends on the device).
+- Android landscape controls, pause/resume menu, on-screen control hints, and a 60 FPS target (actual performance depends on the device).
 
 ## Engine
 
