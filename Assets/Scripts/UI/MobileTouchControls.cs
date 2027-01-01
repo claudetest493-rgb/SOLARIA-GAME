@@ -50,6 +50,22 @@ namespace Solaria.UI
             var stickHandler = baseImage.gameObject.AddComponent<JoystickEvents>();
             stickHandler.Setup(this);
 
+            var jumpButton = MakeImage("Jump Button", canvasObject.transform, new Vector2(.88f, .2f), new Vector2(.88f, .2f), new Vector2(118f, 118f), new Color(.95f, .72f, .2f, .72f));
+            var jumpLabel = new GameObject("JUMP", typeof(RectTransform), typeof(Text));
+            jumpLabel.transform.SetParent(jumpButton.transform, false);
+            var jumpText = jumpLabel.GetComponent<Text>();
+            jumpText.text = "JUMP"; jumpText.alignment = TextAnchor.MiddleCenter; jumpText.font = Resources.GetBuiltinResource<Font>("Arial.ttf"); jumpText.fontSize = 24; jumpText.color = Color.white;
+            jumpLabel.GetComponent<RectTransform>().sizeDelta = new Vector2(118f, 118f);
+            var jumpEvents = jumpButton.gameObject.AddComponent<AbilityEvents>(); jumpEvents.Setup(this, true);
+
+            var sprintButton = MakeImage("Sprint Button", canvasObject.transform, new Vector2(.75f, .12f), new Vector2(.75f, .12f), new Vector2(100f, 76f), new Color(.16f, .52f, .8f, .72f));
+            var sprintLabel = new GameObject("RUN", typeof(RectTransform), typeof(Text));
+            sprintLabel.transform.SetParent(sprintButton.transform, false);
+            var sprintText = sprintLabel.GetComponent<Text>();
+            sprintText.text = "RUN"; sprintText.alignment = TextAnchor.MiddleCenter; sprintText.font = Resources.GetBuiltinResource<Font>("Arial.ttf"); sprintText.fontSize = 20; sprintText.color = Color.white;
+            sprintLabel.GetComponent<RectTransform>().sizeDelta = new Vector2(100f, 76f);
+            var sprintEvents = sprintButton.gameObject.AddComponent<AbilityEvents>(); sprintEvents.Setup(this, false);
+
             if (FindFirstObjectByType<EventSystem>() == null)
             {
                 var eventObject = new GameObject("EventSystem", typeof(EventSystem));
@@ -117,6 +133,15 @@ namespace Solaria.UI
         private void EndLook(PointerEventData eventData)
         {
             if (eventData.pointerId == lookPointer) lookPointer = int.MinValue;
+        }
+
+        public sealed class AbilityEvents : MonoBehaviour, IPointerDownHandler, IPointerUpHandler
+        {
+            private MobileTouchControls owner;
+            private bool jump;
+            public void Setup(MobileTouchControls value, bool isJump) { owner = value; jump = isJump; }
+            public void OnPointerDown(PointerEventData e) { if (jump) owner.player?.RequestJump(); else owner.player?.SetSprint(true); }
+            public void OnPointerUp(PointerEventData e) { if (!jump) owner.player?.SetSprint(false); }
         }
 
         public sealed class JoystickEvents : MonoBehaviour, IPointerDownHandler, IDragHandler, IPointerUpHandler
