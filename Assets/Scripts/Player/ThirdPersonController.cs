@@ -56,8 +56,11 @@ namespace Solaria.Player
                     moveInput = Vector2.zero;
             }
 #else
-            moveInput = new Vector2(Input.GetAxisRaw("Horizontal"), Input.GetAxisRaw("Vertical"));
-            moveInput = Vector2.ClampMagnitude(moveInput, 1f);
+            if (!Application.isMobilePlatform)
+            {
+                moveInput = new Vector2(Input.GetAxisRaw("Horizontal"), Input.GetAxisRaw("Vertical"));
+                moveInput = Vector2.ClampMagnitude(moveInput, 1f);
+            }
 #endif
         }
 
