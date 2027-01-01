@@ -1,4 +1,7 @@
 using UnityEngine;
+#if ENABLE_INPUT_SYSTEM
+using UnityEngine.InputSystem;
+#endif
 
 namespace Solaria.CameraSystem
 {
@@ -32,11 +35,20 @@ namespace Solaria.CameraSystem
             pitch = Mathf.Clamp(pitch - lookInput.y * lookSensitivity, minPitch, maxPitch);
             lookInput = Vector2.zero;
 
+#if ENABLE_INPUT_SYSTEM
+            if (!Application.isMobilePlatform && Mouse.current != null && Mouse.current.rightButton.isPressed)
+            {
+                Vector2 delta = Mouse.current.delta.ReadValue();
+                yaw += delta.x * 0.12f;
+                pitch = Mathf.Clamp(pitch - delta.y * 0.12f, minPitch, maxPitch);
+            }
+#else
             if (!Application.isMobilePlatform && Input.GetMouseButton(1))
             {
                 yaw += Input.GetAxis("Mouse X") * 3f;
                 pitch = Mathf.Clamp(pitch - Input.GetAxis("Mouse Y") * 3f, minPitch, maxPitch);
             }
+#endif
 
             Quaternion rotation = Quaternion.Euler(pitch, yaw, 0f);
             Vector3 desired = target.position + rotation * offset;
