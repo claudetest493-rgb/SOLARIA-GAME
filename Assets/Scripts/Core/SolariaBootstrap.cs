@@ -65,6 +65,7 @@ namespace Solaria.Core
             controller.radius = .42f;
             controller.center = new Vector3(0f, 1f, 0f);
             var playerController = player.AddComponent<ThirdPersonController>();
+            player.AddComponent<PlayerRespawn>();
             player.AddComponent<PlayerVisuals>();
 
             var cameraObject = Camera.main != null ? Camera.main.gameObject : new GameObject("Main Camera");
@@ -129,6 +130,7 @@ namespace Solaria.Core
             trigger.isTrigger = true;
             trigger.radius = 3.5f;
             keeper.AddComponent<ValleyKeeper>();
+            keeper.AddComponent<ValleyCheckpoint>();
 
             var keeperHead = GameObject.CreatePrimitive(PrimitiveType.Sphere);
             keeperHead.name = "Keeper Face";
@@ -182,6 +184,7 @@ namespace Solaria.Core
             trigger.isTrigger = true;
             trigger.size = new Vector3(6f, 4f, 5f);
             triggerObject.AddComponent<SunShrine>();
+            triggerObject.AddComponent<ShrineBeacon>();
 
             var glowObject = new GameObject("Shrine Warm Glow");
             glowObject.transform.position = center + Vector3.up * 3f;
