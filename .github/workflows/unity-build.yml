@@ -21,37 +21,94 @@ on:
       - "ProjectSettings/**"
       - ".github/workflows/unity-build.yml"
 
+permissions:
+  contents: read
+  actions: write
+
 jobs:
-  build:
-    name: Build ${{ matrix.target }}
+  build-android:
+    name: Build Android APK
+    if: ${{ github.event_name == 'push' || inputs.platform == 'All' || inputs.platform == 'Android' }}
     runs-on: ubuntu-latest
-    strategy:
-      fail-fast: false
-      matrix:
-        include:
-          - target: Android
-            unity_target: Android
-          - target: Windows
-            unity_target: StandaloneWindows64
-    if: ${{ github.event_name == 'push' || inputs.platform == 'All' || inputs.platform == matrix.target }}
     steps:
       - name: Checkout
         uses: actions/checkout@v4
-      - name: Build with Unity
+        with:
+          lfs: true
+      - name: Free disk space
+        uses: jlumbroso/free-disk-space@v1.3.1
+      - name: Validate Unity license
+        env:
+          UNITY_LICENSE: ${{ secrets.UNITY_LICENSE }}
+        run: |
+          if [ -z "$UNITY_LICENSE" ]; then
+            echo "::error::Missing UNITY_LICENSE repository secret. Add a Unity Personal license file as an Actions secret."
+            exit 1
+          fi
+      - name: Cache Unity Library
+        uses: actions/cache@v4
+        with:
+          path: Library
+          key: Library-Android-${{ hashFiles('Assets/**', 'Packages/**', 'ProjectSettings/**') }}
+          restore-keys: |
+            Library-Android-
+      - name: Build APK with Unity
         uses: game-ci/unity-builder@v4
         env:
           UNITY_LICENSE: ${{ secrets.UNITY_LICENSE }}
           UNITY_EMAIL: ${{ secrets.UNITY_EMAIL }}
           UNITY_PASSWORD: ${{ secrets.UNITY_PASSWORD }}
         with:
-          targetPlatform: ${{ matrix.unity_target }}
+          targetPlatform: Android
+          androidExportType: androidPackage
           buildName: SOLARIA
-          buildsPath: builds
-          versioning: Semantic
-      - name: Upload build
+          buildsPath: build
+      - name: Upload Android APK
         uses: actions/upload-artifact@v4
         with:
-          name: SOLARIA-${{ matrix.target }}
-          path: builds/${{ matrix.unity_target }}
+          name: SOLARIA-Android-APK
+          path: build/Android/SOLARIA.apk
           if-no-files-found: error
-          retention-days: 14
+          retention-days: 30
+
+  build-windows:
+    name: Build Windows EXE
+    if: ${{ github.event_name == 'push' || inputs.platform == 'All' || inputs.platform == 'Windows' }}
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+        with:
+          lfs: true
+      - name: Validate Unity license
+        env:
+          UNITY_LICENSE: ${{ secrets.UNITY_LICENSE }}
+        run: |
+          if [ -z "$UNITY_LICENSE" ]; then
+            echo "::error::Missing UNITY_LICENSE repository secret. Add a Unity Personal license file as an Actions secret."
+            exit 1
+          fi
+      - name: Cache Unity Library
+        uses: actions/cache@v4
+        with:
+          path: Library
+          key: Library-Windows-${{ hashFiles('Assets/**', 'Packages/**', 'ProjectSettings/**') }}
+          restore-keys: |
+            Library-Windows-
+      - name: Build Windows player with Unity
+        uses: game-ci/unity-builder@v4
+        env:
+          UNITY_LICENSE: ${{ secrets.UNITY_LICENSE }}
+          UNITY_EMAIL: ${{ secrets.UNITY_EMAIL }}
+          UNITY_PASSWORD: ${{ secrets.UNITY_PASSWORD }}
+        with:
+          targetPlatform: StandaloneWindows64
+          buildName: SOLARIA
+          buildsPath: build
+      - name: Upload Windows EXE
+        uses: actions/upload-artifact@v4
+        with:
+          name: SOLARIA-Windows-EXE
+          path: build/StandaloneWindows64/SOLARIA.exe
+          if-no-files-found: error
+          retention-days: 30
