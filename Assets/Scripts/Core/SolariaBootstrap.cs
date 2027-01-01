@@ -277,7 +277,8 @@ namespace Solaria.Core
                 crystal.GetComponent<Renderer>().material = crystalMaterial;
                 var collider = crystal.GetComponent<Collider>();
                 collider.isTrigger = true;
-                crystal.AddComponent<CrystalPickup>();
+                var pickup = crystal.AddComponent<CrystalPickup>();
+                pickup.Initialize(i);
             }
         }
 
