@@ -11,7 +11,10 @@ The repository now includes:
 - Five collectible Sun Crystals with a sparkle pickup effect.
 - A final Sun Shrine objective that unlocks after all crystals are collected.
 - A persistent story-complete ending state.
-- A custom colorful hero assembled from stylized 3D parts.
+- A custom colorful hero assembled from stylized 3D parts, with a procedural walk cycle.
+- A detailed Valley Keeper character with a glowing staff.
+- A winding stone trail, pond, wildflowers, meadow rocks, and emissive crystal lighting.
+- Procedurally generated crystal and victory chime sound effects.
 - Floating fireflies and a warm-lit shrine landmark.
 - Offline crystal progress saved with PlayerPrefs.
 - On-screen quest HUD and a Valley Keeper story encounter.
@@ -20,7 +23,7 @@ The repository now includes:
 - Unity Editor menu commands for creating the opening scene and building Windows / Android.
 - A GitHub Actions workflow template for licensed Unity CI builds.
 
-The opening level is currently a **playable foundation with a first story objective and ending**, not the finished full game. Character animation, authored art assets, sound design, additional regions and missions, and device performance profiling remain in development.
+The opening level is currently a **playable foundation with a first story objective and ending**, not the finished full game. Polished imported character/environment assets, authored animation, recorded sound design, additional regions and missions, and device performance profiling remain in development.
 
 ## Engine and language
 
