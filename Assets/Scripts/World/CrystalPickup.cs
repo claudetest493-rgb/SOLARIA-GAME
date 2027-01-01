@@ -54,6 +54,7 @@ namespace Solaria.World
             if (collected || !other.CompareTag("Player")) return;
             collected = true;
             SolariaProgress.AddCrystal();
+            SolariaAudio.PlayCrystal();
             CreatePickupBurst();
             Destroy(gameObject);
         }
