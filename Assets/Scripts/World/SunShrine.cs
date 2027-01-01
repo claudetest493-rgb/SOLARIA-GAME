@@ -27,6 +27,7 @@ namespace Solaria.World
 
             completed = true;
             SolariaProgress.CompleteStory();
+            SolariaAudio.PlayVictory();
             SolariaHUD.SetStoryMessage("The Sun Shrine awakens! Golden light returns to the valley. You restored the Lost Colors of Solaria!");
         }
     }
