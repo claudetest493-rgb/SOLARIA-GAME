@@ -19,6 +19,7 @@ namespace Solaria.Core
             new GameObject("SOLARIA_Performance").AddComponent<FrameRateSettings>();
             new GameObject("SOLARIA_Audio").AddComponent<SolariaAudio>();
             new GameObject("SOLARIA_PauseMenu").AddComponent<SolariaPauseMenu>();
+            new GameObject("SOLARIA_TitleScreen").AddComponent<SolariaTitleScreen>();
             BuildWorld();
         }
 
