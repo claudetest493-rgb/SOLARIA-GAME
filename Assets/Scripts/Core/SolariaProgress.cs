@@ -21,7 +21,6 @@ namespace Solaria.Core
         {
             if (index < 0 || index >= CrystalsRequired || IsCrystalCollected(index))
                 return false;
-
             crystalMask |= 1 << index;
             Crystals = Mathf.Min(Crystals + 1, CrystalsRequired);
             Save();
@@ -33,9 +32,16 @@ namespace Solaria.Core
         {
             Crystals = Mathf.Clamp(PlayerPrefs.GetInt("solaria_crystals", 0), 0, CrystalsRequired);
             StoryComplete = PlayerPrefs.GetInt("solaria_story_complete", 0) == 1;
-            crystalMask = PlayerPrefs.GetInt(CrystalMaskKey, 0) & ((1 << CrystalsRequired) - 1);
-            if (Crystals >= CrystalsRequired)
-                crystalMask = (1 << CrystalsRequired) - 1;
+            if (PlayerPrefs.HasKey(CrystalMaskKey))
+                crystalMask = PlayerPrefs.GetInt(CrystalMaskKey, 0) & ((1 << CrystalsRequired) - 1);
+            else
+            {
+                // Migrate older saves that stored only a count.
+                crystalMask = (1 << Crystals) - 1;
+                PlayerPrefs.SetInt(CrystalMaskKey, crystalMask);
+                PlayerPrefs.Save();
+            }
+            Crystals = CountBits(crystalMask);
             OnCrystalsChanged?.Invoke(Crystals);
         }
 
@@ -44,6 +50,13 @@ namespace Solaria.Core
             StoryComplete = true;
             PlayerPrefs.SetInt("solaria_story_complete", 1);
             Save();
+        }
+
+        private static int CountBits(int value)
+        {
+            int count = 0;
+            while (value != 0) { count += value & 1; value >>= 1; }
+            return count;
         }
 
         private static void Save()
