@@ -7,6 +7,7 @@ namespace Solaria.Core
     {
         public const int CrystalsRequired = 5;
         public static int Crystals { get; private set; }
+        public static bool StoryComplete { get; private set; }
         public static event Action<int> OnCrystalsChanged;
 
         public static void AddCrystal()
@@ -19,7 +20,15 @@ namespace Solaria.Core
         public static void Load()
         {
             Crystals = PlayerPrefs.GetInt("solaria_crystals", 0);
+            StoryComplete = PlayerPrefs.GetInt("solaria_story_complete", 0) == 1;
             OnCrystalsChanged?.Invoke(Crystals);
+        }
+
+        public static void CompleteStory()
+        {
+            StoryComplete = true;
+            PlayerPrefs.SetInt("solaria_story_complete", 1);
+            Save();
         }
 
         private static void Save()
@@ -31,6 +40,8 @@ namespace Solaria.Core
         public static void ResetProgress()
         {
             Crystals = 0;
+            StoryComplete = false;
+            PlayerPrefs.SetInt("solaria_story_complete", 0);
             Save();
             OnCrystalsChanged?.Invoke(Crystals);
         }
