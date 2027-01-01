@@ -129,6 +129,42 @@ namespace Solaria.Core
             trigger.isTrigger = true;
             trigger.radius = 3.5f;
             keeper.AddComponent<ValleyKeeper>();
+
+            var keeperHead = GameObject.CreatePrimitive(PrimitiveType.Sphere);
+            keeperHead.name = "Keeper Face";
+            keeperHead.transform.SetParent(keeper.transform, false);
+            keeperHead.transform.localPosition = new Vector3(0f, .78f, .08f);
+            keeperHead.transform.localScale = new Vector3(.62f, .62f, .58f);
+            keeperHead.GetComponent<Renderer>().material = Material(new Color(.98f, .78f, .56f));
+            Object.Destroy(keeperHead.GetComponent<Collider>());
+
+            var keeperHat = GameObject.CreatePrimitive(PrimitiveType.Cylinder);
+            keeperHat.name = "Keeper Leaf Hat";
+            keeperHat.transform.SetParent(keeper.transform, false);
+            keeperHat.transform.localPosition = new Vector3(0f, 1.18f, .02f);
+            keeperHat.transform.localScale = new Vector3(.58f, .12f, .58f);
+            keeperHat.GetComponent<Renderer>().material = Material(new Color(.22f, .48f, .25f));
+            Object.Destroy(keeperHat.GetComponent<Collider>());
+
+            var staff = GameObject.CreatePrimitive(PrimitiveType.Cylinder);
+            staff.name = "Keeper Wooden Staff";
+            staff.transform.SetParent(keeper.transform, false);
+            staff.transform.localPosition = new Vector3(.72f, -.1f, .05f);
+            staff.transform.localRotation = Quaternion.Euler(0f, 0f, -8f);
+            staff.transform.localScale = new Vector3(.09f, 1.05f, .09f);
+            staff.GetComponent<Renderer>().material = Material(new Color(.38f, .23f, .12f));
+            Object.Destroy(staff.GetComponent<Collider>());
+
+            var staffGem = GameObject.CreatePrimitive(PrimitiveType.Sphere);
+            staffGem.name = "Keeper Staff Gem";
+            staffGem.transform.SetParent(staff.transform, false);
+            staffGem.transform.localPosition = new Vector3(0f, .95f, 0f);
+            staffGem.transform.localScale = Vector3.one * .35f;
+            var gemMaterial = Material(new Color(.35f, .85f, 1f));
+            gemMaterial.EnableKeyword("_EMISSION");
+            gemMaterial.SetColor("_EmissionColor", new Color(.1f, .7f, 1f) * 1.5f);
+            staffGem.GetComponent<Renderer>().material = gemMaterial;
+            Object.Destroy(staffGem.GetComponent<Collider>());
         }
 
 
