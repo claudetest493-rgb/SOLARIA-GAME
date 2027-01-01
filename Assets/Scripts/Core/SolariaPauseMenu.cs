@@ -26,6 +26,7 @@ namespace Solaria.Core
 
         private void Update()
         {
+            if (SolariaTitleScreen.IsOpen) return;
 #if ENABLE_INPUT_SYSTEM
             if (Keyboard.current != null && Keyboard.current.escapeKey.wasPressedThisFrame)
                 Toggle();
