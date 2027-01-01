@@ -17,6 +17,7 @@ namespace Solaria.Core
             marker.AddComponent<SolariaBootstrapMarker>();
             SolariaProgress.Load();
             new GameObject("SOLARIA_Performance").AddComponent<FrameRateSettings>();
+            new GameObject("SOLARIA_Audio").AddComponent<SolariaAudio>();
             BuildWorld();
         }
 
