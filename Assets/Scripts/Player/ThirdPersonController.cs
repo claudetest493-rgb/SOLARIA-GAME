@@ -45,6 +45,13 @@ namespace Solaria.Player
 
         public void RequestJump() { jumpRequested = true; }
         public void SetSprint(bool held) { sprintHeld = held; }
+        public void ResetAfterRespawn()
+        {
+            verticalVelocity = Vector3.zero;
+            moveInput = Vector2.zero;
+            jumpRequested = false;
+            sprintHeld = false;
+        }
 
         private void ReadKeyboardInput()
         {
