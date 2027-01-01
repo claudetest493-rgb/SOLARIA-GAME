@@ -53,7 +53,10 @@ namespace Solaria.UI
                 playerTarget != null && shrineTarget != null)
             {
                 float distance = Vector3.Distance(playerTarget.position, shrineTarget.position);
-                GUI.Label(new Rect(34, 236, 420, 28), $"The Sun Shrine is {distance:0} metres away", smallStyle);
+                Vector3 direction = shrineTarget.position - playerTarget.position;
+                float angle = Vector3.SignedAngle(playerTarget.forward, direction, Vector3.up);
+                string guide = angle > 25f ? "TURN RIGHT" : angle < -25f ? "TURN LEFT" : "AHEAD";
+                GUI.Label(new Rect(34, 236, 460, 28), $"Sun Shrine: {guide}  •  {distance:0} m", smallStyle);
             }
 
             if (SolariaProgress.StoryComplete)
