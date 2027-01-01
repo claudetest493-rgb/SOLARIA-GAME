@@ -40,6 +40,7 @@ namespace Solaria.Core
             CreatePathAndPond();
             CreateCrystals();
             CreateValleyKeeper();
+            CreateLoreStones();
             CreateSunShrine();
             CreateFireflies();
 
@@ -173,6 +174,32 @@ namespace Solaria.Core
             Object.Destroy(staffGem.GetComponent<Collider>());
         }
 
+
+        private static void CreateLoreStones()
+        {
+            Vector3[] positions = { new Vector3(-4f, .7f, 5f), new Vector3(8f, .7f, 12f), new Vector3(-7f, .7f, 22f) };
+            string[] titles = { "The First Dawn", "The River's Promise", "The Keeper's Oath" };
+            string[] messages =
+            {
+                "When the first sunrise touched this valley, every color was born from a single spark of hope.",
+                "The river carries old songs. It remembers every traveler who crossed these meadows with a kind heart.",
+                "I will guard the Sun Shrine until the five lost lights return. No darkness lasts forever."
+            };
+            Material stoneMaterial = Material(new Color(.42f, .48f, .57f));
+            for (int i = 0; i < positions.Length; i++)
+            {
+                var stone = GameObject.CreatePrimitive(PrimitiveType.Cube);
+                stone.name = "Ancient Lore Stone " + (i + 1);
+                stone.transform.position = positions[i];
+                stone.transform.localScale = new Vector3(.85f, 1.35f, .32f);
+                stone.transform.rotation = Quaternion.Euler(0f, i * 67f, 0f);
+                stone.GetComponent<Renderer>().sharedMaterial = stoneMaterial;
+                Object.Destroy(stone.GetComponent<Collider>());
+                var trigger = stone.AddComponent<SphereCollider>();
+                trigger.radius = 2.2f; trigger.isTrigger = true;
+                stone.AddComponent<LoreStone>().Initialize(i, titles[i], messages[i]);
+            }
+        }
 
         private static void CreateSunShrine()
         {
