@@ -41,13 +41,16 @@ namespace Solaria.Core
             if (!IsPaused) return;
             EnsureStyles();
             float width = 340f;
-            float height = 210f;
+            float height = 260f;
             Rect panel = new Rect((Screen.width-width)*.5f,(Screen.height-height)*.5f,width,height);
             GUI.Box(panel,GUIContent.none,panelStyle);
             GUI.Label(new Rect(panel.x+20,panel.y+24,width-40,48),"PAUSED",titleStyle);
-            if(GUI.Button(new Rect(panel.x+42,panel.y+94,width-84,54),"RESUME",buttonStyle))
+            if(GUI.Button(new Rect(panel.x+42,panel.y+88,width-84,50),"RESUME",buttonStyle))
                 Resume();
-            GUI.Label(new Rect(panel.x+24,panel.y+158,width-48,30),"Your adventure is safely paused.",GUI.skin.label);
+            string soundLabel = SolariaAudio.Muted ? "SOUND: OFF" : "SOUND: ON";
+            if(GUI.Button(new Rect(panel.x+42,panel.y+148,width-84,44),soundLabel,buttonStyle))
+                SolariaAudio.ToggleMute();
+            GUI.Label(new Rect(panel.x+24,panel.y+210,width-48,30),"Your adventure is safely paused.",GUI.skin.label);
         }
 
         private void EnsureStyles()
