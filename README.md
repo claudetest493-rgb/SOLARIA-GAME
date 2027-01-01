@@ -2,61 +2,58 @@
 
 A stylized 3D, story-driven offline adventure for Android and Windows, built with Unity 6.
 
-## Current development milestone
+## Current game features
 
-The repository now includes:
-- Unity 6 project scaffold and package manifest.
-- Runtime-generated opening valley with stylized trees, landmarks and a player character.
-- Third-person movement and follow camera.
-- Five collectible Sun Crystals with a sparkle pickup effect.
-- A final Sun Shrine objective that unlocks after all crystals are collected.
-- A persistent story-complete ending state.
-- A custom colorful hero assembled from stylized 3D parts, with a procedural walk cycle.
-- A detailed Valley Keeper character with a glowing staff.
-- A winding stone trail, pond, wildflowers, meadow rocks, and emissive crystal lighting.
-- Procedurally generated crystal and victory chime sound effects.
-- Floating fireflies and a warm-lit shrine landmark.
-- Offline crystal progress saved with PlayerPrefs.
-- On-screen quest HUD and a Valley Keeper story encounter.
-- Android landscape layout, on-screen movement joystick, and right-side touch-drag camera control.
-- Windows keyboard movement and right-mouse camera look.
-- Unity Editor menu commands for creating the opening scene and building Windows / Android.
-- A GitHub Actions workflow template for licensed Unity CI builds.
+- Runtime-generated opening valley with cartoon trees, landmarks, a pond, flowers, rocks, and a winding trail.
+- Third-person player with a custom-built cartoon character, facial details, procedural walk cycle, jump, and sprint.
+- Follow camera with touch-drag look on Android and right-mouse look on Windows.
+- Five individually saved Sun Crystals with floating animation, sparkle bursts, and original generated chime sounds.
+- Valley Keeper encounter with a checkpoint and story dialogue.
+- Sun Shrine finale with an animated beacon, warm lighting, and a story-complete state.
+- Progress migration for older saves and protection against collecting the same crystal twice.
+- Pause/resume menu, mobile pause button, and recovery if the player falls below the level.
+- Android landscape controls and a 60 FPS target (actual performance depends on the device).
 
-The opening level is currently a **playable foundation with a first story objective and ending**, not the finished full game. Polished imported character/environment assets, authored animation, recorded sound design, additional regions and missions, and device performance profiling remain in development.
+## Engine
 
-## Engine and language
-
-- Unity 6 (project version currently pinned to 6000.0.35f1)
-- C# for Unity gameplay and editor tooling
-- 3D cartoon-style direction
-- Offline-first local save
-- 60 FPS target; actual performance depends on device and scene complexity
+- Unity 6 — project version 6000.0.35f1
+- C# gameplay and editor tooling
+- Offline-first local progress using PlayerPrefs
+- Built-in Unity UI; no external art packages are required for the current runtime-generated level
 
 ## Open the project
 
 1. Clone this repository.
-2. In Unity Hub, choose **Add > Add project from disk** and select the cloned folder.
-3. Open it with Unity 6. Allow package import to finish.
-4. The editor setup script creates and registers `Assets/Scenes/SolariaOpening.unity`.
-5. Press Play. The opening valley is generated at runtime.
+2. In Unity Hub, choose Add > Add project from disk and select the cloned folder.
+3. Open it with Unity 6000.0.35f1 or a compatible Unity 6 editor.
+4. Allow Package Manager to finish resolving packages.
+5. The editor setup script creates and registers Assets/Scenes/SolariaOpening.unity.
+6. Press Play.
 
-## Build
+## Build locally
 
-In the Unity Editor, use the **SOLARIA** menu:
-- **1 - Create or Refresh Opening Scene**
-- **2 - Build Windows 64-bit**
-- **3 - Build Android APK**
+Use the SOLARIA menu in the Unity Editor:
 
-Build outputs are written to `Builds/Windows` and `Builds/Android`.
+- 1 - Create or Refresh Opening Scene
+- 2 - Build Windows 64-bit
+- 3 - Build Android APK
 
-The GitHub Actions workflow at `.github/workflows/unity-build.yml` is a manual CI template. It requires valid Unity licensing secrets (`UNITY_LICENSE`, and where applicable `UNITY_EMAIL` / `UNITY_PASSWORD`) configured in repository Actions secrets before a remote build can succeed.
+Local outputs:
+- Windows: Builds/Windows/SOLARIA.exe
+- Android: Builds/Android/SOLARIA.apk
 
-## Controls
+Android requires the Android Build Support module in the Unity installation.
 
-- Windows: WASD / arrow keys to move; hold the right mouse button and move the mouse to orbit the camera.
-- Android landscape: drag the left joystick to move; drag on the right side of the screen to look around.
+## GitHub Actions builds
 
-## Important release status
+The workflow .github/workflows/unity-build.yml supports manual builds for Android, Windows, or both. It also attempts builds when project files are pushed to main.
 
-No APK or EXE is being represented as built or tested yet. Release files will only be marked ready after successful Unity builds and runtime checks on target devices.
+Before a remote build can run, configure a valid Unity Personal license file as the repository Actions secret UNITY_LICENSE. If required by the license setup, also configure UNITY_EMAIL and UNITY_PASSWORD. Never put license credentials in source files or chat messages.
+
+Successful outputs are uploaded as separate workflow artifacts:
+- SOLARIA-Android-APK
+- SOLARIA-Windows-EXE
+
+## Release status
+
+This repository contains a playable opening-level foundation and a first story objective. It is not yet a fully content-complete commercial game. APK and EXE files must only be called final after successful Unity builds and runtime checks on the target devices. No unverified or placeholder binaries are included.
