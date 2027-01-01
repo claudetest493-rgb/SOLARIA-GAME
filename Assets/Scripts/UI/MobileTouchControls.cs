@@ -55,7 +55,7 @@ namespace Solaria.UI
             var jumpLabel = new GameObject("JUMP", typeof(RectTransform), typeof(Text));
             jumpLabel.transform.SetParent(jumpButton.transform, false);
             var jumpText = jumpLabel.GetComponent<Text>();
-            jumpText.text = "JUMP"; jumpText.alignment = TextAnchor.MiddleCenter; jumpText.font = Resources.GetBuiltinResource<Font>("Arial.ttf"); jumpText.fontSize = 24; jumpText.color = Color.white;
+            jumpText.text = "JUMP"; jumpText.alignment = TextAnchor.MiddleCenter; jumpText.font = Resources.GetBuiltinResource<Font>("LegacyRuntime.ttf"); jumpText.fontSize = 24; jumpText.color = Color.white;
             jumpLabel.GetComponent<RectTransform>().sizeDelta = new Vector2(118f, 118f);
             var jumpEvents = jumpButton.gameObject.AddComponent<AbilityEvents>(); jumpEvents.Setup(this, true);
 
@@ -63,7 +63,7 @@ namespace Solaria.UI
             var sprintLabel = new GameObject("RUN", typeof(RectTransform), typeof(Text));
             sprintLabel.transform.SetParent(sprintButton.transform, false);
             var sprintText = sprintLabel.GetComponent<Text>();
-            sprintText.text = "RUN"; sprintText.alignment = TextAnchor.MiddleCenter; sprintText.font = Resources.GetBuiltinResource<Font>("Arial.ttf"); sprintText.fontSize = 20; sprintText.color = Color.white;
+            sprintText.text = "RUN"; sprintText.alignment = TextAnchor.MiddleCenter; sprintText.font = Resources.GetBuiltinResource<Font>("LegacyRuntime.ttf"); sprintText.fontSize = 20; sprintText.color = Color.white;
             sprintLabel.GetComponent<RectTransform>().sizeDelta = new Vector2(100f, 76f);
             var sprintEvents = sprintButton.gameObject.AddComponent<AbilityEvents>(); sprintEvents.Setup(this, false);
 
@@ -71,7 +71,7 @@ namespace Solaria.UI
             var pauseLabel = new GameObject("PAUSE", typeof(RectTransform), typeof(Text));
             pauseLabel.transform.SetParent(pauseButton.transform, false);
             var pauseText = pauseLabel.GetComponent<Text>();
-            pauseText.text = "PAUSE"; pauseText.alignment = TextAnchor.MiddleCenter; pauseText.font = Resources.GetBuiltinResource<Font>("Arial.ttf"); pauseText.fontSize = 20; pauseText.color = Color.white;
+            pauseText.text = "PAUSE"; pauseText.alignment = TextAnchor.MiddleCenter; pauseText.font = Resources.GetBuiltinResource<Font>("LegacyRuntime.ttf"); pauseText.fontSize = 20; pauseText.color = Color.white;
             pauseLabel.GetComponent<RectTransform>().sizeDelta = new Vector2(108f, 64f);
             pauseButton.gameObject.AddComponent<PauseEvents>();
 
