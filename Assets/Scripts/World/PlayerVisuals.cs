@@ -31,8 +31,15 @@ namespace Solaria.World
             Material cloth = MakeMaterial(new Color(.15f, .42f, .78f));
             Material dark = MakeMaterial(new Color(.12f, .16f, .22f));
             Material gold = MakeMaterial(new Color(1f, .72f, .16f));
+            Material eyeWhite = MakeMaterial(new Color(1f, .97f, .88f));
 
             Part(PrimitiveType.Sphere, "Hero Head", new Vector3(0f, 1.72f, 0f), new Vector3(.58f, .62f, .55f), skin);
+            Part(PrimitiveType.Sphere, "Hero Hair", new Vector3(0f, 2.02f, -.015f), new Vector3(.61f, .25f, .57f), dark);
+            Part(PrimitiveType.Sphere, "Left Eye White", new Vector3(-.16f, 1.78f, .255f), new Vector3(.14f, .17f, .075f), eyeWhite);
+            Part(PrimitiveType.Sphere, "Right Eye White", new Vector3(.16f, 1.78f, .255f), new Vector3(.14f, .17f, .075f), eyeWhite);
+            Part(PrimitiveType.Sphere, "Left Pupil", new Vector3(-.145f, 1.77f, .319f), new Vector3(.065f, .09f, .035f), dark);
+            Part(PrimitiveType.Sphere, "Right Pupil", new Vector3(.175f, 1.77f, .319f), new Vector3(.065f, .09f, .035f), dark);
+            Part(PrimitiveType.Sphere, "Hero Nose", new Vector3(0f, 1.66f, .29f), new Vector3(.09f, .1f, .08f), skin);
             body = Part(PrimitiveType.Capsule, "Hero Tunic", new Vector3(0f, 1.02f, 0f), new Vector3(.78f, .82f, .55f), coat).transform;
             Part(PrimitiveType.Cube, "Blue Scarf", new Vector3(0f, 1.42f, .28f), new Vector3(.66f, .16f, .16f), cloth);
             Part(PrimitiveType.Cube, "Adventure Backpack", new Vector3(0f, 1.08f, -.34f), new Vector3(.5f, .58f, .25f), dark);
