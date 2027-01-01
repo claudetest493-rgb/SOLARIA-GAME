@@ -4,7 +4,6 @@ using UnityEditor;
 using UnityEditor.Build.Reporting;
 using UnityEditor.SceneManagement;
 using UnityEngine;
-using UnityEngine.SceneManagement;
 
 namespace Solaria.EditorTools
 {
@@ -27,7 +26,11 @@ namespace Solaria.EditorTools
                 scene.name = "SolariaOpening";
                 EditorSceneManager.SaveScene(scene, ScenePath);
             }
-            EditorBuildSettings.scenes = new[] { new EditorBuildSettingsScene(ScenePath, true) };
+
+            EditorBuildSettings.scenes = new[]
+            {
+                new EditorBuildSettingsScene(ScenePath, true)
+            };
         }
 
         [MenuItem("SOLARIA/1 - Create or Refresh Opening Scene")]
@@ -37,7 +40,10 @@ namespace Solaria.EditorTools
             var scene = EditorSceneManager.NewScene(NewSceneSetup.DefaultGameObjects, NewSceneMode.Single);
             scene.name = "SolariaOpening";
             EditorSceneManager.SaveScene(scene, ScenePath);
-            EditorBuildSettings.scenes = new[] { new EditorBuildSettingsScene(ScenePath, true) };
+            EditorBuildSettings.scenes = new[]
+            {
+                new EditorBuildSettingsScene(ScenePath, true)
+            };
             AssetDatabase.SaveAssets();
             Debug.Log("SOLARIA opening scene created. Runtime bootstrap builds the first playable valley.");
         }
@@ -47,7 +53,8 @@ namespace Solaria.EditorTools
         {
             EnsureScene();
             Directory.CreateDirectory("Builds/Windows");
-            var options = new BuildPlayerOptions {
+            var options = new BuildPlayerOptions
+            {
                 scenes = new[] { ScenePath },
                 locationPathName = "Builds/Windows/SOLARIA.exe",
                 target = BuildTarget.StandaloneWindows64,
@@ -66,20 +73,16 @@ namespace Solaria.EditorTools
             PlayerSettings.defaultInterfaceOrientation = UIOrientation.LandscapeLeft;
             PlayerSettings.companyName = "SOLARIA Studio";
             PlayerSettings.bundleVersion = "0.1.0";
+            EditorUserBuildSettings.buildAppBundle = false;
             Directory.CreateDirectory("Builds/Android");
-            var options = new BuildPlayerOptions {
+            var options = new BuildPlayerOptions
+            {
                 scenes = new[] { ScenePath },
                 locationPathName = "Builds/Android/SOLARIA.apk",
                 target = BuildTarget.Android,
                 options = BuildOptions.None
             };
             Report(BuildPipeline.BuildPlayer(options));
-        }
-
-        private static void EnsureScene()
-        {
-            if (!File.Exists(ScenePath)) CreateOpeningScene();
-            EditorBuildSettings.scenes = new[] { new EditorBuildSettingsScene(ScenePath, true) };
         }
 
         private static void Report(BuildReport report)
