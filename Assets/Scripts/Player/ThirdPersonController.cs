@@ -27,6 +27,8 @@ namespace Solaria.Player
 
         private void Update()
         {
+            if (cameraTransform == null && Camera.main != null)
+                cameraTransform = Camera.main.transform;
             ReadKeyboardInput();
             MoveCharacter(Time.deltaTime);
         }
