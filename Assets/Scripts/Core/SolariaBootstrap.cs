@@ -86,6 +86,8 @@ namespace Solaria.Core
 
         private static void CreateScenery()
         {
+            Material trunkMaterial = Material(new Color(.38f, .22f, .12f));
+            Material crownMaterial = Material(new Color(.16f, .48f, .25f));
             for (int i = 0; i < 34; i++)
             {
                 float angle = i * 2.39996f;
@@ -95,13 +97,13 @@ namespace Solaria.Core
                 trunk.name = "Cartoon Tree Trunk";
                 trunk.transform.position = p + Vector3.up * 1.2f;
                 trunk.transform.localScale = new Vector3(.48f, 1.2f, .48f);
-                trunk.GetComponent<Renderer>().material = Material(new Color(.38f, .22f, .12f));
+                trunk.GetComponent<Renderer>().sharedMaterial = trunkMaterial;
 
                 var crown = GameObject.CreatePrimitive(PrimitiveType.Sphere);
                 crown.name = "Tree Canopy";
                 crown.transform.position = p + Vector3.up * 3f;
                 crown.transform.localScale = new Vector3(2.8f, 2.3f, 2.8f);
-                crown.GetComponent<Renderer>().material = Material(new Color(.16f, .48f, .25f));
+                crown.GetComponent<Renderer>().sharedMaterial = crownMaterial;
             }
 
             CreateLandmark(new Vector3(0f, 1.5f, 15f), new Vector3(5f, 3f, 2f), new Color(.42f, .58f, .82f), "Old Color Shrine");
@@ -199,6 +201,9 @@ namespace Solaria.Core
 
         private static void CreateFireflies()
         {
+            var fireflyMaterial = Material(new Color(1f, .9f, .38f));
+            fireflyMaterial.EnableKeyword("_EMISSION");
+            fireflyMaterial.SetColor("_EmissionColor", new Color(1f, .72f, .2f) * 1.8f);
             for (int i = 0; i < 18; i++)
             {
                 var orb = GameObject.CreatePrimitive(PrimitiveType.Sphere);
@@ -208,10 +213,7 @@ namespace Solaria.Core
                     Random.Range(1.2f, 4.5f),
                     Random.Range(-8f, 30f));
                 orb.transform.localScale = Vector3.one * .13f;
-                var material = Material(new Color(1f, .9f, .38f));
-                material.EnableKeyword("_EMISSION");
-                material.SetColor("_EmissionColor", new Color(1f, .72f, .2f) * 1.8f);
-                orb.GetComponent<Renderer>().material = material;
+                orb.GetComponent<Renderer>().sharedMaterial = fireflyMaterial;
                 Object.Destroy(orb.GetComponent<Collider>());
                 orb.AddComponent<Firefly>();
             }
@@ -239,6 +241,8 @@ namespace Solaria.Core
             water.SetFloat("_Metallic", .18f);
             pond.GetComponent<Renderer>().material = water;
 
+            Material pinkFlower = Material(new Color(1f, .55f, .72f));
+            Material goldFlower = Material(new Color(1f, .83f, .28f));
             for (int i = 0; i < 22; i++)
             {
                 float angle = i * Mathf.PI * 2f / 22f;
@@ -247,16 +251,17 @@ namespace Solaria.Core
                 flower.name = "Pondside Wildflower";
                 flower.transform.position = position;
                 flower.transform.localScale = new Vector3(.22f, .34f, .22f);
-                flower.GetComponent<Renderer>().material = Material(i % 2 == 0 ? new Color(1f, .55f, .72f) : new Color(1f, .83f, .28f));
+                flower.GetComponent<Renderer>().sharedMaterial = i % 2 == 0 ? pinkFlower : goldFlower;
             }
 
+            Material rockMaterial = Material(new Color(.42f, .48f, .5f));
             for (int i = 0; i < 10; i++)
             {
                 var rock = GameObject.CreatePrimitive(PrimitiveType.Sphere);
                 rock.name = "Meadow Rock";
                 rock.transform.position = new Vector3(Random.Range(-18f, 18f), .28f, Random.Range(-2f, 30f));
                 rock.transform.localScale = new Vector3(Random.Range(.5f, 1.1f), Random.Range(.35f, .7f), Random.Range(.5f, 1f));
-                rock.GetComponent<Renderer>().material = Material(new Color(.42f, .48f, .5f));
+                rock.GetComponent<Renderer>().sharedMaterial = rockMaterial;
             }
         }
 
@@ -269,6 +274,9 @@ namespace Solaria.Core
                 new Vector3(1f, 1.1f, 19f)
             };
 
+            var crystalMaterial = Material(new Color(1f, .78f, .18f));
+            crystalMaterial.EnableKeyword("_EMISSION");
+            crystalMaterial.SetColor("_EmissionColor", new Color(1f, .55f, .08f) * 1.4f);
             for (int i = 0; i < points.Length; i++)
             {
                 var crystal = GameObject.CreatePrimitive(PrimitiveType.Cube);
@@ -276,10 +284,7 @@ namespace Solaria.Core
                 crystal.transform.position = points[i];
                 crystal.transform.localScale = new Vector3(.8f, 1.5f, .8f);
                 crystal.transform.rotation = Quaternion.Euler(0f, 45f, 45f);
-                var crystalMaterial = Material(new Color(1f, .78f, .18f));
-                crystalMaterial.EnableKeyword("_EMISSION");
-                crystalMaterial.SetColor("_EmissionColor", new Color(1f, .55f, .08f) * 1.4f);
-                crystal.GetComponent<Renderer>().material = crystalMaterial;
+                crystal.GetComponent<Renderer>().sharedMaterial = crystalMaterial;
                 var collider = crystal.GetComponent<Collider>();
                 collider.isTrigger = true;
                 var pickup = crystal.AddComponent<CrystalPickup>();
