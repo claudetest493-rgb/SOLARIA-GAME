@@ -3,6 +3,7 @@ using UnityEngine.EventSystems;
 using UnityEngine.UI;
 using Solaria.Player;
 using Solaria.CameraSystem;
+using Solaria.Core;
 
 namespace Solaria.UI
 {
@@ -65,6 +66,14 @@ namespace Solaria.UI
             sprintText.text = "RUN"; sprintText.alignment = TextAnchor.MiddleCenter; sprintText.font = Resources.GetBuiltinResource<Font>("Arial.ttf"); sprintText.fontSize = 20; sprintText.color = Color.white;
             sprintLabel.GetComponent<RectTransform>().sizeDelta = new Vector2(100f, 76f);
             var sprintEvents = sprintButton.gameObject.AddComponent<AbilityEvents>(); sprintEvents.Setup(this, false);
+
+            var pauseButton = MakeImage("Pause Button", canvasObject.transform, new Vector2(.94f, .9f), new Vector2(.94f, .9f), new Vector2(108f, 64f), new Color(.08f, .16f, .24f, .78f));
+            var pauseLabel = new GameObject("PAUSE", typeof(RectTransform), typeof(Text));
+            pauseLabel.transform.SetParent(pauseButton.transform, false);
+            var pauseText = pauseLabel.GetComponent<Text>();
+            pauseText.text = "PAUSE"; pauseText.alignment = TextAnchor.MiddleCenter; pauseText.font = Resources.GetBuiltinResource<Font>("Arial.ttf"); pauseText.fontSize = 20; pauseText.color = Color.white;
+            pauseLabel.GetComponent<RectTransform>().sizeDelta = new Vector2(108f, 64f);
+            pauseButton.gameObject.AddComponent<PauseEvents>();
 
             if (FindFirstObjectByType<EventSystem>() == null)
             {
@@ -133,6 +142,11 @@ namespace Solaria.UI
         private void EndLook(PointerEventData eventData)
         {
             if (eventData.pointerId == lookPointer) lookPointer = int.MinValue;
+        }
+
+        public sealed class PauseEvents : MonoBehaviour, IPointerDownHandler
+        {
+            public void OnPointerDown(PointerEventData e) { SolariaPauseMenu.Toggle(); }
         }
 
         public sealed class AbilityEvents : MonoBehaviour, IPointerDownHandler, IPointerUpHandler
