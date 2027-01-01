@@ -9,6 +9,15 @@ namespace Solaria.Core
         private AudioClip crystalClip;
         private AudioClip victoryLow;
         private AudioClip victoryHigh;
+        public static bool Muted { get; private set; }
+
+        public static void ToggleMute()
+        {
+            Muted = !Muted;
+            PlayerPrefs.SetInt("solaria_audio_muted", Muted ? 1 : 0);
+            PlayerPrefs.Save();
+            if (instance != null) instance.source.mute = Muted;
+        }
 
         public static void PlayCrystal()
         {
@@ -30,8 +39,10 @@ namespace Solaria.Core
                 return;
             }
             instance = this;
+            Muted = PlayerPrefs.GetInt("solaria_audio_muted", 0) == 1;
             source = gameObject.AddComponent<AudioSource>();
             source.playOnAwake = false;
+            source.mute = Muted;
             source.spatialBlend = 0f;
             crystalClip = CreateTone(880f, .16f);
             victoryLow = CreateTone(660f, .34f);
