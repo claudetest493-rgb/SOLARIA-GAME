@@ -34,6 +34,7 @@ namespace Solaria.Core
 
             CreatePlayer();
             CreateScenery();
+            CreatePathAndPond();
             CreateCrystals();
             CreateValleyKeeper();
             CreateSunShrine();
@@ -174,6 +175,49 @@ namespace Solaria.Core
             }
         }
 
+
+        private static void CreatePathAndPond()
+        {
+            Material pathMaterial = Material(new Color(.72f, .62f, .43f));
+            for (int i = 0; i < 13; i++)
+            {
+                var stone = GameObject.CreatePrimitive(PrimitiveType.Cylinder);
+                stone.name = "Winding Path Stone";
+                stone.transform.position = new Vector3(Mathf.Sin(i * .42f) * 1.7f, .035f, -4f + i * 2.35f);
+                stone.transform.localScale = new Vector3(1.7f, .07f, 1.15f);
+                stone.transform.rotation = Quaternion.Euler(0f, Mathf.Sin(i * .7f) * 13f, 0f);
+                stone.GetComponent<Renderer>().material = pathMaterial;
+            }
+
+            var pond = GameObject.CreatePrimitive(PrimitiveType.Cylinder);
+            pond.name = "Little Blue Pond";
+            pond.transform.position = new Vector3(12f, .02f, 17f);
+            pond.transform.localScale = new Vector3(8f, .08f, 5f);
+            var water = Material(new Color(.12f, .58f, .78f, .82f));
+            water.SetFloat("_Metallic", .18f);
+            pond.GetComponent<Renderer>().material = water;
+
+            for (int i = 0; i < 22; i++)
+            {
+                float angle = i * Mathf.PI * 2f / 22f;
+                Vector3 position = new Vector3(12f + Mathf.Cos(angle) * 4.5f, .35f, 17f + Mathf.Sin(angle) * 3f);
+                var flower = GameObject.CreatePrimitive(PrimitiveType.Sphere);
+                flower.name = "Pondside Wildflower";
+                flower.transform.position = position;
+                flower.transform.localScale = new Vector3(.22f, .34f, .22f);
+                flower.GetComponent<Renderer>().material = Material(i % 2 == 0 ? new Color(1f, .55f, .72f) : new Color(1f, .83f, .28f));
+            }
+
+            for (int i = 0; i < 10; i++)
+            {
+                var rock = GameObject.CreatePrimitive(PrimitiveType.Sphere);
+                rock.name = "Meadow Rock";
+                rock.transform.position = new Vector3(Random.Range(-18f, 18f), .28f, Random.Range(-2f, 30f));
+                rock.transform.localScale = new Vector3(Random.Range(.5f, 1.1f), Random.Range(.35f, .7f), Random.Range(.5f, 1f));
+                rock.GetComponent<Renderer>().material = Material(new Color(.42f, .48f, .5f));
+            }
+        }
+
         private static void CreateCrystals()
         {
             Vector3[] points =
@@ -190,7 +234,10 @@ namespace Solaria.Core
                 crystal.transform.position = points[i];
                 crystal.transform.localScale = new Vector3(.8f, 1.5f, .8f);
                 crystal.transform.rotation = Quaternion.Euler(0f, 45f, 45f);
-                crystal.GetComponent<Renderer>().material = Material(new Color(1f, .78f, .18f));
+                var crystalMaterial = Material(new Color(1f, .78f, .18f));
+                crystalMaterial.EnableKeyword("_EMISSION");
+                crystalMaterial.SetColor("_EmissionColor", new Color(1f, .55f, .08f) * 1.4f);
+                crystal.GetComponent<Renderer>().material = crystalMaterial;
                 var collider = crystal.GetComponent<Collider>();
                 collider.isTrigger = true;
                 crystal.AddComponent<CrystalPickup>();
