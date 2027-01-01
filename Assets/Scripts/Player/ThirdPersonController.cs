@@ -12,11 +12,15 @@ namespace Solaria.Player
         [SerializeField] private float moveSpeed = 4.8f;
         [SerializeField] private float rotationSharpness = 12f;
         [SerializeField] private float gravity = -22f;
+        [SerializeField] private float jumpHeight = 1.35f;
+        [SerializeField] private float sprintMultiplier = 1.55f;
         [SerializeField] private Transform cameraTransform;
 
         private CharacterController controller;
         private Vector3 verticalVelocity;
         private Vector2 moveInput;
+        private bool jumpRequested;
+        private bool sprintHeld;
 
         private void Awake()
         {
@@ -39,6 +43,9 @@ namespace Solaria.Player
             moveInput = Vector2.ClampMagnitude(input, 1f);
         }
 
+        public void RequestJump() { jumpRequested = true; }
+        public void SetSprint(bool held) { sprintHeld = held; }
+
         private void ReadKeyboardInput()
         {
 #if ENABLE_INPUT_SYSTEM
@@ -54,6 +61,8 @@ namespace Solaria.Player
                     moveInput = Vector2.ClampMagnitude(new Vector2(x, y), 1f);
                 else if (!Application.isMobilePlatform)
                     moveInput = Vector2.zero;
+                if (Keyboard.current.spaceKey.wasPressedThisFrame) jumpRequested = true;
+                sprintHeld = Keyboard.current.leftShiftKey.isPressed || Keyboard.current.rightShiftKey.isPressed;
             }
 #else
             if (!Application.isMobilePlatform)
@@ -84,8 +93,13 @@ namespace Solaria.Player
             if (controller.isGrounded && verticalVelocity.y < 0f)
                 verticalVelocity.y = -2f;
 
+            if (jumpRequested && controller.isGrounded)
+                verticalVelocity.y = Mathf.Sqrt(jumpHeight * -2f * gravity);
+            jumpRequested = false;
+
             verticalVelocity.y += gravity * deltaTime;
-            Vector3 velocity = direction * moveSpeed + verticalVelocity;
+            float speed = moveSpeed * (sprintHeld ? sprintMultiplier : 1f);
+            Vector3 velocity = direction * speed + verticalVelocity;
             controller.Move(velocity * deltaTime);
         }
     }
