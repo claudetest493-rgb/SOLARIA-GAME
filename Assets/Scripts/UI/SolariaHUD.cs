@@ -35,7 +35,7 @@ namespace Solaria.UI
             EnsureStyles();
             float scale = Mathf.Clamp(Screen.width / 900f, .8f, 1.35f);
             GUI.matrix = Matrix4x4.TRS(Vector3.zero, Quaternion.identity, Vector3.one * scale);
-            GUI.Box(new Rect(18, 18, 350, 120), GUIContent.none, panelStyle);
+            GUI.Box(new Rect(18, 18, 350, 145), GUIContent.none, panelStyle);
             GUI.Label(new Rect(34, 25, 320, 34), "SOLARIA  •  THE LOST COLORS", titleStyle);
             string objective = SolariaProgress.StoryComplete
                 ? "Quest: The Lost Colors restored!"
@@ -47,8 +47,8 @@ namespace Solaria.UI
             int memories = PlayerPrefs.GetInt("solaria_lore_0", 0) + PlayerPrefs.GetInt("solaria_lore_1", 0) + PlayerPrefs.GetInt("solaria_lore_2", 0);
             GUI.Label(new Rect(34, 116, 320, 22), $"Ancient memories discovered: {memories}/3", smallStyle);
 
-            GUI.Box(new Rect(18, 148, 520, 82), GUIContent.none, panelStyle);
-            GUI.Label(new Rect(34, 157, 488, 64), storyMessage, bodyStyle);
+            GUI.Box(new Rect(18, 174, 520, 82), GUIContent.none, panelStyle);
+            GUI.Label(new Rect(34, 183, 488, 64), storyMessage, bodyStyle);
 
             if (!SolariaProgress.StoryComplete &&
                 SolariaProgress.Crystals >= SolariaProgress.CrystalsRequired &&
@@ -58,13 +58,13 @@ namespace Solaria.UI
                 Vector3 direction = shrineTarget.position - playerTarget.position;
                 float angle = Vector3.SignedAngle(playerTarget.forward, direction, Vector3.up);
                 string guide = angle > 25f ? "TURN RIGHT" : angle < -25f ? "TURN LEFT" : "AHEAD";
-                GUI.Label(new Rect(34, 236, 460, 28), $"Sun Shrine: {guide}  •  {distance:0} m", smallStyle);
+                GUI.Label(new Rect(34, 262, 460, 28), $"Sun Shrine: {guide}  •  {distance:0} m", smallStyle);
             }
 
             if (SolariaProgress.StoryComplete)
             {
-                GUI.Box(new Rect(18, 238, 480, 62), GUIContent.none, panelStyle);
-                GUI.Label(new Rect(34, 248, 448, 42), "STORY COMPLETE — SOLARIA RESTORED!", titleStyle);
+                GUI.Box(new Rect(18, 264, 480, 62), GUIContent.none, panelStyle);
+                GUI.Label(new Rect(34, 274, 448, 42), "STORY COMPLETE — SOLARIA RESTORED!", titleStyle);
             }
 
             string controls = Application.isMobilePlatform
