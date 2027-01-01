@@ -8,7 +8,11 @@ The repository now includes:
 - Unity 6 project scaffold and package manifest.
 - Runtime-generated opening valley with stylized trees, landmarks and a player character.
 - Third-person movement and follow camera.
-- Five collectible Sun Crystals.
+- Five collectible Sun Crystals with a sparkle pickup effect.
+- A final Sun Shrine objective that unlocks after all crystals are collected.
+- A persistent story-complete ending state.
+- A custom colorful hero assembled from stylized 3D parts.
+- Floating fireflies and a warm-lit shrine landmark.
 - Offline crystal progress saved with PlayerPrefs.
 - On-screen quest HUD and a Valley Keeper story encounter.
 - Android landscape layout, on-screen movement joystick, and right-side touch-drag camera control.
@@ -16,7 +20,7 @@ The repository now includes:
 - Unity Editor menu commands for creating the opening scene and building Windows / Android.
 - A GitHub Actions workflow template for licensed Unity CI builds.
 
-The opening level is currently a **playable foundation**, not the finished full story game. Character art, animation, authored environments, sound, expanded missions, touch controls, and device performance profiling remain in development.
+The opening level is currently a **playable foundation with a first story objective and ending**, not the finished full game. Character animation, authored art assets, sound design, additional regions and missions, and device performance profiling remain in development.
 
 ## Engine and language
 
