@@ -10,7 +10,9 @@ The repository now includes:
 - Third-person movement and follow camera.
 - Five collectible Sun Crystals.
 - Offline crystal progress saved with PlayerPrefs.
-- On-screen quest HUD.
+- On-screen quest HUD and a Valley Keeper story encounter.
+- Android landscape layout, on-screen movement joystick, and right-side touch-drag camera control.
+- Windows keyboard movement and right-mouse camera look.
 - Unity Editor menu commands for creating the opening scene and building Windows / Android.
 - A GitHub Actions workflow template for licensed Unity CI builds.
 
@@ -45,8 +47,8 @@ The GitHub Actions workflow at `.github/workflows/unity-build.yml` is a manual C
 
 ## Controls
 
-- Windows: WASD / arrow keys to move; camera follows the player.
-- Android: touch controls are planned and still need implementation before mobile release.
+- Windows: WASD / arrow keys to move; hold the right mouse button and move the mouse to orbit the camera.
+- Android landscape: drag the left joystick to move; drag on the right side of the screen to look around.
 
 ## Important release status
 
