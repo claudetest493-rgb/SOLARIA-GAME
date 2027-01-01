@@ -60,14 +60,12 @@ jobs:
           UNITY_PASSWORD: ${{ secrets.UNITY_PASSWORD }}
         with:
           targetPlatform: Android
-          androidExportType: androidPackage
-          buildName: SOLARIA
-          buildsPath: build
+          buildMethod: Solaria.EditorTools.SolariaBuildTools.BuildAndroidForCI
       - name: Upload Android APK
         uses: actions/upload-artifact@v4
         with:
           name: SOLARIA-Android-APK
-          path: build/Android/SOLARIA.apk
+          path: Builds/Android/SOLARIA.apk
           if-no-files-found: error
           retention-days: 30
 
@@ -103,12 +101,11 @@ jobs:
           UNITY_PASSWORD: ${{ secrets.UNITY_PASSWORD }}
         with:
           targetPlatform: StandaloneWindows64
-          buildName: SOLARIA
-          buildsPath: build
+          buildMethod: Solaria.EditorTools.SolariaBuildTools.BuildWindowsForCI
       - name: Upload Windows EXE
         uses: actions/upload-artifact@v4
         with:
           name: SOLARIA-Windows-EXE
-          path: build/StandaloneWindows64/SOLARIA.exe
+          path: Builds/Windows/SOLARIA.exe
           if-no-files-found: error
           retention-days: 30
