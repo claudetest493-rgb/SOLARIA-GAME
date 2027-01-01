@@ -115,10 +115,11 @@ namespace Solaria.Core
 
             for (int i = 0; i < points.Length; i++)
             {
-                var crystal = GameObject.CreatePrimitive(PrimitiveType.Octahedron);
+                var crystal = GameObject.CreatePrimitive(PrimitiveType.Cube);
                 crystal.name = "Sun Crystal " + (i + 1);
                 crystal.transform.position = points[i];
-                crystal.transform.localScale = Vector3.one * 1.15f;
+                crystal.transform.localScale = new Vector3(.8f, 1.5f, .8f);
+                crystal.transform.rotation = Quaternion.Euler(0f, 45f, 45f);
                 crystal.GetComponent<Renderer>().material = Material(new Color(1f, .78f, .18f));
                 var collider = crystal.GetComponent<Collider>();
                 collider.isTrigger = true;
