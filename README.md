@@ -10,6 +10,8 @@ A stylized 3D, story-driven offline adventure for Android and Windows, built wit
 - Five individually saved Sun Crystals with floating animation, sparkle bursts, and original generated chime sounds.
 - Interactive Valley Keeper with three dialogue pages, gentle idle animation, and a safe checkpoint.
 - Three optional ancient lore stones with readable inscriptions and saved discovery progress.
+- Saved sound-effects mute setting in the pause menu.
+- Respawn now clears stale movement input and falling velocity; HUD spacing has been adjusted for the extra lore counter.
 - Sun Shrine finale with an animated beacon, directional quest guidance, a restored-color lighting transition, and a persistent story-complete state.
 - Progress migration for older saves and protection against collecting the same crystal twice.
 - Pause/resume menu, mobile pause button, and recovery if the player falls below the level.
