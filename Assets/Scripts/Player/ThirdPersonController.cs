@@ -52,7 +52,7 @@ namespace Solaria.Player
                 if (Keyboard.current.wKey.isPressed || Keyboard.current.upArrowKey.isPressed) y += 1f;
                 if (Mathf.Abs(x) + Mathf.Abs(y) > 0f)
                     moveInput = Vector2.ClampMagnitude(new Vector2(x, y), 1f);
-                else if (Application.isMobilePlatform)
+                else if (!Application.isMobilePlatform)
                     moveInput = Vector2.zero;
             }
 #else
