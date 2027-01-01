@@ -16,6 +16,7 @@ namespace Solaria.Core
             var marker = new GameObject("SOLARIA_RuntimeWorld");
             marker.AddComponent<SolariaBootstrapMarker>();
             SolariaProgress.Load();
+            new GameObject("SOLARIA_Performance").AddComponent<FrameRateSettings>();
             BuildWorld();
         }
 
