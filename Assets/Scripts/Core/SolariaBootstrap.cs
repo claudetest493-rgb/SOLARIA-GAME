@@ -36,6 +36,8 @@ namespace Solaria.Core
             CreateScenery();
             CreateCrystals();
             CreateValleyKeeper();
+            CreateSunShrine();
+            CreateFireflies();
 
             var hud = new GameObject("SOLARIA_HUD");
             hud.AddComponent<SolariaHUD>();
@@ -61,6 +63,7 @@ namespace Solaria.Core
             controller.radius = .42f;
             controller.center = new Vector3(0f, 1f, 0f);
             var playerController = player.AddComponent<ThirdPersonController>();
+            player.AddComponent<PlayerVisuals>();
 
             var cameraObject = Camera.main != null ? Camera.main.gameObject : new GameObject("Main Camera");
             cameraObject.tag = "MainCamera";
@@ -124,6 +127,51 @@ namespace Solaria.Core
             trigger.isTrigger = true;
             trigger.radius = 3.5f;
             keeper.AddComponent<ValleyKeeper>();
+        }
+
+
+        private static void CreateSunShrine()
+        {
+            Vector3 center = new Vector3(0f, 0f, 28f);
+            CreateLandmark(center + Vector3.up * .35f, new Vector3(7f, .7f, 5f), new Color(.78f, .68f, .42f), "Sun Shrine Platform");
+            CreateLandmark(center + new Vector3(-2.5f, 2.5f, 0f), new Vector3(.8f, 5f, .8f), new Color(.86f, .72f, .38f), "Shrine Left Pillar");
+            CreateLandmark(center + new Vector3(2.5f, 2.5f, 0f), new Vector3(.8f, 5f, .8f), new Color(.86f, .72f, .38f), "Shrine Right Pillar");
+            CreateLandmark(center + new Vector3(0f, 5f, 0f), new Vector3(5.8f, .8f, .8f), new Color(1f, .82f, .36f), "Shrine Golden Lintel");
+
+            var triggerObject = new GameObject("Sun Shrine Story Trigger");
+            triggerObject.transform.position = center + Vector3.up * 1.5f;
+            var trigger = triggerObject.AddComponent<BoxCollider>();
+            trigger.isTrigger = true;
+            trigger.size = new Vector3(6f, 4f, 5f);
+            triggerObject.AddComponent<SunShrine>();
+
+            var glowObject = new GameObject("Shrine Warm Glow");
+            glowObject.transform.position = center + Vector3.up * 3f;
+            var glow = glowObject.AddComponent<Light>();
+            glow.type = LightType.Point;
+            glow.color = new Color(1f, .72f, .28f);
+            glow.range = 12f;
+            glow.intensity = .9f;
+        }
+
+        private static void CreateFireflies()
+        {
+            for (int i = 0; i < 18; i++)
+            {
+                var orb = GameObject.CreatePrimitive(PrimitiveType.Sphere);
+                orb.name = "Valley Firefly";
+                orb.transform.position = new Vector3(
+                    Random.Range(-22f, 22f),
+                    Random.Range(1.2f, 4.5f),
+                    Random.Range(-8f, 30f));
+                orb.transform.localScale = Vector3.one * .13f;
+                var material = Material(new Color(1f, .9f, .38f));
+                material.EnableKeyword("_EMISSION");
+                material.SetColor("_EmissionColor", new Color(1f, .72f, .2f) * 1.8f);
+                orb.GetComponent<Renderer>().material = material;
+                Object.Destroy(orb.GetComponent<Collider>());
+                orb.AddComponent<Firefly>();
+            }
         }
 
         private static void CreateCrystals()
