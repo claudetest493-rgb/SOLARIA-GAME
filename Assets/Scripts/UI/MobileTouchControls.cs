@@ -37,21 +37,28 @@ namespace Solaria.UI
             scaler.referenceResolution = new Vector2(1920, 1080);
             scaler.matchWidthOrHeight = .5f;
 
-            var baseImage = MakeImage("Move Joystick", canvasObject.transform, new Vector2(0f, 0f), new Vector2(0f, 0f), new Vector2(190f, 190f), new Color(.05f, .08f, .12f, .38f));
+            var lookArea = MakeImage("Look Touch Area", canvasObject.transform, new Vector2(.42f, 0f), new Vector2(1f, 1f), Vector2.zero, new Color(1f, 1f, 1f, .001f));
+            var lookHandler = lookArea.gameObject.AddComponent<LookEvents>();
+            lookHandler.Setup(this);
+            lookArea.rectTransform.offsetMin = Vector2.zero;
+            lookArea.rectTransform.offsetMax = Vector2.zero;
+
+            var baseImage = MakeImage("Move Joystick", canvasObject.transform, Vector2.zero, Vector2.zero, new Vector2(190f, 190f), new Color(.05f, .08f, .12f, .38f));
             stickBase = baseImage.rectTransform;
             var knob = MakeImage("Joystick Knob", stickBase, new Vector2(.5f, .5f), new Vector2(.5f, .5f), new Vector2(78f, 78f), new Color(1f, .83f, .35f, .72f));
             stickKnob = knob.rectTransform;
             var stickHandler = baseImage.gameObject.AddComponent<JoystickEvents>();
             stickHandler.Setup(this);
 
-            var lookArea = MakeImage("Look Touch Area", canvasObject.transform, new Vector2(.42f, 0f), new Vector2(1f, 1f), Vector2.zero, new Color(1f, 1f, 1f, .001f));
-            var lookHandler = lookArea.gameObject.AddComponent<LookEvents>();
-            lookHandler.Setup(this);
-            lookArea.rectTransform.offsetMin = new Vector2(0f, 0f);
-            lookArea.rectTransform.offsetMax = new Vector2(0f, 0f);
-
             if (FindFirstObjectByType<EventSystem>() == null)
-                new GameObject("EventSystem", typeof(EventSystem), typeof(StandaloneInputModule));
+            {
+                var eventObject = new GameObject("EventSystem", typeof(EventSystem));
+#if ENABLE_INPUT_SYSTEM
+                eventObject.AddComponent<UnityEngine.InputSystem.UI.InputSystemUIInputModule>();
+#else
+                eventObject.AddComponent<StandaloneInputModule>();
+#endif
+            }
         }
 
         private Image MakeImage(string objectName, Transform parent, Vector2 anchorMin, Vector2 anchorMax, Vector2 size, Color color)
