@@ -11,6 +11,17 @@ namespace Solaria.World
         [SerializeField] private float bobSpeed = 2.2f;
         private Vector3 startPosition;
         private bool collected;
+        private int crystalIndex = -1;
+
+        public void Initialize(int index)
+        {
+            crystalIndex = index;
+            if (SolariaProgress.IsCrystalCollected(crystalIndex))
+            {
+                collected = true;
+                gameObject.SetActive(false);
+            }
+        }
 
         private void Awake()
         {
@@ -52,8 +63,8 @@ namespace Solaria.World
         private void OnTriggerEnter(Collider other)
         {
             if (collected || !other.CompareTag("Player")) return;
+            if (!SolariaProgress.AddCrystal(crystalIndex)) return;
             collected = true;
-            SolariaProgress.AddCrystal();
             SolariaAudio.PlayCrystal();
             CreatePickupBurst();
             Destroy(gameObject);
