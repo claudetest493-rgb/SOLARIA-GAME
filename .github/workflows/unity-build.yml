@@ -1,0 +1,47 @@
+name: SOLARIA Unity Build
+
+on:
+  workflow_dispatch:
+    inputs:
+      platform:
+        description: Build target
+        required: true
+        type: choice
+        options:
+          - Android
+          - Windows
+          - All
+
+jobs:
+  build:
+    name: Build ${{ matrix.target }}
+    runs-on: ubuntu-latest
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - target: Android
+            unity_target: Android
+          - target: Windows
+            unity_target: StandaloneWindows64
+    if: ${{ inputs.platform == 'All' || inputs.platform == matrix.target }}
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+      - name: Build with Unity
+        uses: game-ci/unity-builder@v4
+        env:
+          UNITY_LICENSE: ${{ secrets.UNITY_LICENSE }}
+          UNITY_EMAIL: ${{ secrets.UNITY_EMAIL }}
+          UNITY_PASSWORD: ${{ secrets.UNITY_PASSWORD }}
+        with:
+          targetPlatform: ${{ matrix.unity_target }}
+          buildName: SOLARIA
+          buildsPath: builds
+          versioning: Semantic
+      - name: Upload build
+        uses: actions/upload-artifact@v4
+        with:
+          name: SOLARIA-${{ matrix.target }}
+          path: builds/${{ matrix.unity_target }}
+          if-no-files-found: error
