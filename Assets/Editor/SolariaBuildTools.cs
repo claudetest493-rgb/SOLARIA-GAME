@@ -66,7 +66,6 @@ namespace Solaria.EditorTools
             PlayerSettings.defaultInterfaceOrientation = UIOrientation.LandscapeLeft;
             PlayerSettings.companyName = "SOLARIA Studio";
             PlayerSettings.bundleVersion = "0.1.0";
-            PlayerSettings.Android.minSdkVersion = AndroidSdkVersions.AndroidApiLevel26;
             Directory.CreateDirectory("Builds/Android");
             var options = new BuildPlayerOptions {
                 scenes = new[] { ScenePath },
