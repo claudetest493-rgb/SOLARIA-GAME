@@ -194,7 +194,7 @@ namespace Solaria.Core
                 stone.transform.localScale = new Vector3(.85f, 1.35f, .32f);
                 stone.transform.rotation = Quaternion.Euler(0f, i * 67f, 0f);
                 stone.GetComponent<Renderer>().sharedMaterial = stoneMaterial;
-                Object.Destroy(stone.GetComponent<Collider>());
+                stone.GetComponent<Collider>().enabled = false;
                 var trigger = stone.AddComponent<SphereCollider>();
                 trigger.radius = 2.2f; trigger.isTrigger = true;
                 stone.AddComponent<LoreStone>().Initialize(i, titles[i], messages[i]);
