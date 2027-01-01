@@ -1,0 +1,133 @@
+using UnityEngine;
+using UnityEngine.EventSystems;
+using UnityEngine.UI;
+using Solaria.Player;
+using Solaria.CameraSystem;
+
+namespace Solaria.UI
+{
+    public sealed class MobileTouchControls : MonoBehaviour
+    {
+        private ThirdPersonController player;
+        private ThirdPersonCameraFollow cameraFollow;
+        private RectTransform stickBase;
+        private RectTransform stickKnob;
+        private Vector2 stickCenter;
+        private int stickPointer = int.MinValue;
+        private int lookPointer = int.MinValue;
+        private Vector2 lastLookPosition;
+        private const float StickRadius = 78f;
+
+        public void Initialize(ThirdPersonController controller, ThirdPersonCameraFollow follow)
+        {
+            player = controller;
+            cameraFollow = follow;
+            BuildCanvas();
+        }
+
+        private void BuildCanvas()
+        {
+            var canvasObject = new GameObject("Mobile Controls Canvas", typeof(Canvas), typeof(CanvasScaler), typeof(GraphicRaycaster));
+            canvasObject.transform.SetParent(transform, false);
+            var canvas = canvasObject.GetComponent<Canvas>();
+            canvas.renderMode = RenderMode.ScreenSpaceOverlay;
+            canvas.sortingOrder = 20;
+            var scaler = canvasObject.GetComponent<CanvasScaler>();
+            scaler.uiScaleMode = CanvasScaler.ScaleMode.ScaleWithScreenSize;
+            scaler.referenceResolution = new Vector2(1920, 1080);
+            scaler.matchWidthOrHeight = .5f;
+
+            var baseImage = MakeImage("Move Joystick", canvasObject.transform, new Vector2(0f, 0f), new Vector2(0f, 0f), new Vector2(190f, 190f), new Color(.05f, .08f, .12f, .38f));
+            stickBase = baseImage.rectTransform;
+            var knob = MakeImage("Joystick Knob", stickBase, new Vector2(.5f, .5f), new Vector2(.5f, .5f), new Vector2(78f, 78f), new Color(1f, .83f, .35f, .72f));
+            stickKnob = knob.rectTransform;
+            var stickHandler = baseImage.gameObject.AddComponent<JoystickEvents>();
+            stickHandler.Setup(this);
+
+            var lookArea = MakeImage("Look Touch Area", canvasObject.transform, new Vector2(.42f, 0f), new Vector2(1f, 1f), Vector2.zero, new Color(1f, 1f, 1f, .001f));
+            var lookHandler = lookArea.gameObject.AddComponent<LookEvents>();
+            lookHandler.Setup(this);
+            lookArea.rectTransform.offsetMin = new Vector2(0f, 0f);
+            lookArea.rectTransform.offsetMax = new Vector2(0f, 0f);
+
+            if (FindFirstObjectByType<EventSystem>() == null)
+                new GameObject("EventSystem", typeof(EventSystem), typeof(StandaloneInputModule));
+        }
+
+        private Image MakeImage(string objectName, Transform parent, Vector2 anchorMin, Vector2 anchorMax, Vector2 size, Color color)
+        {
+            var go = new GameObject(objectName, typeof(RectTransform), typeof(Image));
+            go.transform.SetParent(parent, false);
+            var rect = go.GetComponent<RectTransform>();
+            rect.anchorMin = anchorMin;
+            rect.anchorMax = anchorMax;
+            rect.pivot = new Vector2(.5f, .5f);
+            rect.sizeDelta = size;
+            if (anchorMin == Vector2.zero && anchorMax == Vector2.zero)
+                rect.anchoredPosition = new Vector2(150f, 150f);
+            go.GetComponent<Image>().color = color;
+            return go.GetComponent<Image>();
+        }
+
+        private void BeginStick(PointerEventData eventData)
+        {
+            stickPointer = eventData.pointerId;
+            RectTransformUtility.ScreenPointToLocalPointInRectangle(stickBase, eventData.position, eventData.pressEventCamera, out stickCenter);
+            UpdateStick(eventData);
+        }
+
+        private void UpdateStick(PointerEventData eventData)
+        {
+            if (eventData.pointerId != stickPointer) return;
+            RectTransformUtility.ScreenPointToLocalPointInRectangle(stickBase, eventData.position, eventData.pressEventCamera, out var local);
+            Vector2 delta = Vector2.ClampMagnitude(local - stickCenter, StickRadius);
+            stickKnob.anchoredPosition = delta;
+            player?.SetMoveInput(delta / StickRadius);
+        }
+
+        private void EndStick(PointerEventData eventData)
+        {
+            if (eventData.pointerId != stickPointer) return;
+            stickPointer = int.MinValue;
+            stickKnob.anchoredPosition = Vector2.zero;
+            player?.SetMoveInput(Vector2.zero);
+        }
+
+        private void BeginLook(PointerEventData eventData)
+        {
+            lookPointer = eventData.pointerId;
+            lastLookPosition = eventData.position;
+        }
+
+        private void UpdateLook(PointerEventData eventData)
+        {
+            if (eventData.pointerId != lookPointer) return;
+            Vector2 delta = eventData.position - lastLookPosition;
+            lastLookPosition = eventData.position;
+            cameraFollow?.AddLookInput(delta);
+        }
+
+        private void EndLook(PointerEventData eventData)
+        {
+            if (eventData.pointerId == lookPointer) lookPointer = int.MinValue;
+        }
+
+        public sealed class JoystickEvents : MonoBehaviour, IPointerDownHandler, IDragHandler, IPointerUpHandler
+        {
+            private MobileTouchControls owner;
+            public void Setup(MobileTouchControls value) { owner = value; }
+            public void OnPointerDown(PointerEventData e) { owner.BeginStick(e); }
+            public void OnDrag(PointerEventData e) { owner.UpdateStick(e); }
+            public void OnPointerUp(PointerEventData e) { owner.EndStick(e); }
+        }
+
+        public sealed class LookEvents : MonoBehaviour, IPointerDownHandler, IDragHandler, IPointerUpHandler
+        {
+            private MobileTouchControls owner;
+            public void Setup(MobileTouchControls value) { owner = value; }
+            public void OnPointerDown(PointerEventData e) { owner.BeginLook(e); }
+            public void OnDrag(PointerEventData e) { owner.UpdateLook(e); }
+            public void OnPointerUp(PointerEventData e) { owner.EndLook(e); }
+        }
+    }
+}
