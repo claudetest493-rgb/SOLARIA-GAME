@@ -8,10 +8,12 @@ namespace Solaria.Player
         [SerializeField] private float fallLimit = -8f;
         private Vector3 checkpoint;
         private CharacterController controller;
+        private ThirdPersonController movement;
 
         private void Awake()
         {
             controller = GetComponent<CharacterController>();
+            movement = GetComponent<ThirdPersonController>();
             checkpoint = transform.position;
         }
 
@@ -26,6 +28,7 @@ namespace Solaria.Player
             controller.enabled = false;
             transform.position = checkpoint;
             controller.enabled = true;
+            if (movement != null) movement.ResetAfterRespawn();
         }
     }
 }
