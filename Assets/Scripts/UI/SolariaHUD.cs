@@ -30,15 +30,16 @@ namespace Solaria.UI
             GUI.matrix = Matrix4x4.TRS(Vector3.zero, Quaternion.identity, Vector3.one * scale);
             GUI.Box(new Rect(18, 18, 330, 112), GUIContent.none, panelStyle);
             GUI.Label(new Rect(34, 27, 300, 38), "SOLARIA  •  THE LOST COLORS", titleStyle);
-            GUI.Label(new Rect(34, 66, 300, 30), "Quest: Find the five Sun Crystals", bodyStyle);
+            string objective = SolariaProgress.StoryComplete ? "Quest: The Lost Colors restored!" : (SolariaProgress.Crystals >= SolariaProgress.CrystalsRequired ? "Quest: Reach the Sun Shrine" : "Quest: Find the five Sun Crystals");
+            GUI.Label(new Rect(34, 66, 300, 30), objective, bodyStyle);
             GUI.Label(new Rect(34, 92, 300, 28), $"Crystals: {SolariaProgress.Crystals}/{SolariaProgress.CrystalsRequired}", bodyStyle);
             GUI.Box(new Rect(18, 140, 510, 72), GUIContent.none, panelStyle);
             GUI.Label(new Rect(34, 149, 480, 54), storyMessage, bodyStyle);
 
-            if (SolariaProgress.Crystals >= SolariaProgress.CrystalsRequired)
+            if (SolariaProgress.StoryComplete)
             {
                 GUI.Box(new Rect(18, 220, 460, 56), GUIContent.none, panelStyle);
-                GUI.Label(new Rect(34, 229, 430, 38), "Quest complete! The valley is glowing again!", titleStyle);
+                GUI.Label(new Rect(34, 229, 430, 38), "STORY COMPLETE — SOLARIA RESTORED!", titleStyle);
             }
 
             GUI.matrix = Matrix4x4.identity;
