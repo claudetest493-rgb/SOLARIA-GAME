@@ -7,10 +7,19 @@ on:
         description: Build target
         required: true
         type: choice
+        default: All
         options:
           - Android
           - Windows
           - All
+  push:
+    branches:
+      - main
+    paths:
+      - "Assets/**"
+      - "Packages/**"
+      - "ProjectSettings/**"
+      - ".github/workflows/unity-build.yml"
 
 jobs:
   build:
@@ -24,7 +33,7 @@ jobs:
             unity_target: Android
           - target: Windows
             unity_target: StandaloneWindows64
-    if: ${{ inputs.platform == 'All' || inputs.platform == matrix.target }}
+    if: ${{ github.event_name == 'push' || inputs.platform == 'All' || inputs.platform == matrix.target }}
     steps:
       - name: Checkout
         uses: actions/checkout@v4
@@ -45,3 +54,4 @@ jobs:
           name: SOLARIA-${{ matrix.target }}
           path: builds/${{ matrix.unity_target }}
           if-no-files-found: error
+          retention-days: 14
