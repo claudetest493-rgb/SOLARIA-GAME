@@ -58,7 +58,7 @@ namespace Solaria.Core
             controller.height = 2f;
             controller.radius = .42f;
             controller.center = new Vector3(0f, 1f, 0f);
-            player.AddComponent<ThirdPersonController>();
+            var playerController = player.AddComponent<ThirdPersonController>();
 
             var cameraObject = Camera.main != null ? Camera.main.gameObject : new GameObject("Main Camera");
             cameraObject.tag = "MainCamera";
@@ -69,6 +69,11 @@ namespace Solaria.Core
             var follow = cameraObject.GetComponent<ThirdPersonCameraFollow>();
             if (follow == null) follow = cameraObject.AddComponent<ThirdPersonCameraFollow>();
             follow.SetTarget(player.transform);
+            if (Application.isMobilePlatform)
+            {
+                var touchObject = new GameObject("SOLARIA_MobileControls");
+                touchObject.AddComponent<MobileTouchControls>().Initialize(playerController, follow);
+            }
         }
 
         private static void CreateScenery()
