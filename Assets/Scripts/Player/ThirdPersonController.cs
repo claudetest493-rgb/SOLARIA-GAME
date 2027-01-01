@@ -69,6 +69,8 @@ namespace Solaria.Player
             {
                 moveInput = new Vector2(Input.GetAxisRaw("Horizontal"), Input.GetAxisRaw("Vertical"));
                 moveInput = Vector2.ClampMagnitude(moveInput, 1f);
+                if (Input.GetKeyDown(KeyCode.Space)) jumpRequested = true;
+                sprintHeld = Input.GetKey(KeyCode.LeftShift) || Input.GetKey(KeyCode.RightShift);
             }
 #endif
         }
