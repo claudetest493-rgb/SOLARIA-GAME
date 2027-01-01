@@ -185,6 +185,8 @@ namespace Solaria.Core
             trigger.size = new Vector3(6f, 4f, 5f);
             triggerObject.AddComponent<SunShrine>();
             triggerObject.AddComponent<ShrineBeacon>();
+            var player = GameObject.FindGameObjectWithTag("Player");
+            SolariaHUD.SetQuestTargets(player != null ? player.transform : null, triggerObject.transform);
 
             var glowObject = new GameObject("Shrine Warm Glow");
             glowObject.transform.position = center + Vector3.up * 3f;
