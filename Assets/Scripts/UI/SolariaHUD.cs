@@ -44,6 +44,8 @@ namespace Solaria.UI
                     : "Quest: Find the five Sun Crystals");
             GUI.Label(new Rect(34, 62, 320, 27), objective, bodyStyle);
             GUI.Label(new Rect(34, 91, 320, 27), $"Sun Crystals: {SolariaProgress.Crystals}/{SolariaProgress.CrystalsRequired}", bodyStyle);
+            int memories = PlayerPrefs.GetInt("solaria_lore_0", 0) + PlayerPrefs.GetInt("solaria_lore_1", 0) + PlayerPrefs.GetInt("solaria_lore_2", 0);
+            GUI.Label(new Rect(34, 116, 320, 22), $"Ancient memories discovered: {memories}/3", smallStyle);
 
             GUI.Box(new Rect(18, 148, 520, 82), GUIContent.none, panelStyle);
             GUI.Label(new Rect(34, 157, 488, 64), storyMessage, bodyStyle);
